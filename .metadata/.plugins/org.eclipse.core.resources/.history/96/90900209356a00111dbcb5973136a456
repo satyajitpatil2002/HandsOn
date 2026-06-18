@@ -1,0 +1,18 @@
+package producer;
+
+import com.handson.kafkamessaging.model.TransferEvent;
+import lombok.RequiredArgsConstructor;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class TransferProducer {
+
+    private final KafkaTemplate<String, TransferEvent> kafkaTemplate;
+
+    public void sendTransfer(TransferEvent event) {
+        kafkaTemplate.send("money-transferred", event);
+        System.out.println("[PRODUCER] Message sent to Kafka: " + event);
+    }
+}

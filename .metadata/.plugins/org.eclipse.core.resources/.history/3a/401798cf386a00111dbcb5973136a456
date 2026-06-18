@@ -1,0 +1,5 @@
+package com.handson.kafka_messaging.config;
+
+public class KafkaConfig {
+
+}
